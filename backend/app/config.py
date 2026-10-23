@@ -6,6 +6,10 @@ class Settings(BaseSettings):
     mongodb_uri: str = "mongodb://localhost:27017"
     database_name: str = "canteen_food_saver"
 
+    jwt_secret_key: str = "change-this-to-a-long-random-development-secret"
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 480
+
     cors_origins: str = "http://localhost:5173"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
