@@ -1,0 +1,39 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import FormInput from '../../components/FormInput';
+
+export default function RegisterPage() {
+  const [form, setForm] = useState({ name: '', email: '', password: '', roll_number: '' });
+
+  function update(field) {
+    return (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    // TODO: wire up to the auth API
+  }
+
+  return (
+    <div className="auth-shell">
+      <div className="auth-card">
+        <h1>Create Student Account</h1>
+        <div className="subtitle">Register to start ordering from the canteen</div>
+
+        <form onSubmit={handleSubmit}>
+          <FormInput label="Full Name" value={form.name} onChange={update('name')} required minLength={2} />
+          <FormInput label="Email" type="email" value={form.email} onChange={update('email')} required />
+          <FormInput label="Roll Number" value={form.roll_number} onChange={update('roll_number')} required />
+          <FormInput label="Password" type="password" value={form.password} onChange={update('password')} required minLength={6} />
+          <button className="btn btn-primary" type="submit" style={{ width: '100%' }}>
+            Register
+          </button>
+        </form>
+
+        <div style={{ marginTop: 18, fontSize: 13, textAlign: 'center' }}>
+          Already have an account? <Link to="/login">Sign in</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
