@@ -5,10 +5,20 @@ import FormInput from '../../components/FormInput';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    // TODO: wire up to the auth API
+    setError('');
+    setIsSubmitting(true);
+    try {
+      // TODO: wire up to the auth API
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -17,11 +27,13 @@ export default function LoginPage() {
         <h1>Campus Canteen</h1>
         <div className="subtitle">Sign in to order food or manage the canteen</div>
 
+        {error && <div className="alert alert-error">{error}</div>}
+
         <form onSubmit={handleSubmit}>
           <FormInput label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <FormInput label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          <button className="btn btn-primary" type="submit" style={{ width: '100%' }}>
-            Sign In
+          <button className="btn btn-primary" type="submit" disabled={isSubmitting} style={{ width: '100%' }}>
+            {isSubmitting ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 

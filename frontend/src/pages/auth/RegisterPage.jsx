@@ -4,14 +4,24 @@ import FormInput from '../../components/FormInput';
 
 export default function RegisterPage() {
   const [form, setForm] = useState({ name: '', email: '', password: '', roll_number: '' });
+  const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function update(field) {
     return (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    // TODO: wire up to the auth API
+    setError('');
+    setIsSubmitting(true);
+    try {
+      // TODO: wire up to the auth API
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -20,13 +30,15 @@ export default function RegisterPage() {
         <h1>Create Student Account</h1>
         <div className="subtitle">Register to start ordering from the canteen</div>
 
+        {error && <div className="alert alert-error">{error}</div>}
+
         <form onSubmit={handleSubmit}>
           <FormInput label="Full Name" value={form.name} onChange={update('name')} required minLength={2} />
           <FormInput label="Email" type="email" value={form.email} onChange={update('email')} required />
           <FormInput label="Roll Number" value={form.roll_number} onChange={update('roll_number')} required />
           <FormInput label="Password" type="password" value={form.password} onChange={update('password')} required minLength={6} />
-          <button className="btn btn-primary" type="submit" style={{ width: '100%' }}>
-            Register
+          <button className="btn btn-primary" type="submit" disabled={isSubmitting} style={{ width: '100%' }}>
+            {isSubmitting ? 'Creating account...' : 'Register'}
           </button>
         </form>
 
