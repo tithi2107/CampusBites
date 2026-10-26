@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { getErrorMessage } from '../../api/client';
 import FormInput from '../../components/FormInput';
 
 export default function LoginPage() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -13,9 +17,10 @@ export default function LoginPage() {
     setError('');
     setIsSubmitting(true);
     try {
-      // TODO: wire up to the auth API
+      const user = await login(email, password);
+      navigate(user.role === 'staff' ? '/staff' : '/student');
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      setError(getErrorMessage(err));
     } finally {
       setIsSubmitting(false);
     }

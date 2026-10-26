@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { getErrorMessage } from '../../api/client';
 import FormInput from '../../components/FormInput';
 
 export default function RegisterPage() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '', roll_number: '' });
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -16,9 +20,10 @@ export default function RegisterPage() {
     setError('');
     setIsSubmitting(true);
     try {
-      // TODO: wire up to the auth API
+      await register(form);
+      navigate('/student');
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      setError(getErrorMessage(err));
     } finally {
       setIsSubmitting(false);
     }
