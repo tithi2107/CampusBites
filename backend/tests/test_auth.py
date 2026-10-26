@@ -1,3 +1,6 @@
+from tests.conftest import auth_headers
+
+
 def test_register_creates_student_account(api_client):
     response = api_client.post("/api/auth/register", json={
         "name": "New Student", "email": "new@test.com", "password": "password123", "roll_number": "T200",
@@ -29,3 +32,27 @@ def test_login_with_correct_password_succeeds(api_client, student_user):
     response = api_client.post("/api/auth/login", json={"email": student_user["email"], "password": "password123"})
     assert response.status_code == 200
     assert "access_token" in response.json()
+
+
+def test_me_returns_current_user(api_client, student_user):
+    headers = auth_headers(api_client, student_user["email"])
+    response = api_client.get("/api/auth/me", headers=headers)
+    assert response.status_code == 200
+    assert response.json()["email"] == student_user["email"]
+
+
+def test_staff_only_route_rejects_unauthenticated_request(api_client):
+    response = api_client.get("/api/auth/staff-ping")
+    assert response.status_code == 401
+
+
+def test_staff_only_route_rejects_student(api_client, student_user):
+    headers = auth_headers(api_client, student_user["email"])
+    response = api_client.get("/api/auth/staff-ping", headers=headers)
+    assert response.status_code == 403
+
+
+def test_staff_only_route_allows_staff(api_client, staff_user):
+    headers = auth_headers(api_client, staff_user["email"])
+    response = api_client.get("/api/auth/staff-ping", headers=headers)
+    assert response.status_code == 200

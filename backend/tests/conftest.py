@@ -50,3 +50,23 @@ def student_user():
     result = users.insert_one(user_doc)
     user_doc["_id"] = result.inserted_id
     return user_doc
+
+
+@pytest.fixture
+def staff_user():
+    user_doc = {
+        "name": "Test Staff",
+        "email": "staff@test.com",
+        "password_hash": hash_password("password123"),
+        "role": "staff",
+        "roll_number": None,
+    }
+    result = users.insert_one(user_doc)
+    user_doc["_id"] = result.inserted_id
+    return user_doc
+
+
+def auth_headers(api_client: TestClient, email: str, password: str = "password123") -> dict:
+    response = api_client.post("/api/auth/login", json={"email": email, "password": password})
+    token = response.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
