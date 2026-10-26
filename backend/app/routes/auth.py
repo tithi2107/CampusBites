@@ -1,9 +1,10 @@
-"""Registration and login routes."""
-from fastapi import APIRouter, HTTPException, status
+"""Registration, login, and the "who am I" endpoint."""
+from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.auth import create_access_token, hash_password, verify_password
 from app.database import users
-from app.models.user import LoginRequest, StudentRegister, TokenResponse
+from app.dependencies import get_current_user
+from app.models.user import LoginRequest, StudentRegister, TokenResponse, UserPublic
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -35,3 +36,14 @@ def login(payload: LoginRequest):
 
     access_token = create_access_token({"user_id": str(user["_id"]), "role": user["role"]})
     return TokenResponse(access_token=access_token, role=user["role"], name=user["name"])
+
+
+@router.get("/me", response_model=UserPublic)
+def get_me(current_user: dict = Depends(get_current_user)):
+    return UserPublic(
+        id=current_user["_id"],
+        name=current_user["name"],
+        email=current_user["email"],
+        role=current_user["role"],
+        roll_number=current_user.get("roll_number"),
+    )

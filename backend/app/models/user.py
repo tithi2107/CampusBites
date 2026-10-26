@@ -19,3 +19,11 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
     role: str
     name: str
+
+
+class UserPublic(BaseModel):
+    id: str
+    name: str
+    email: EmailStr
+    role: str
+    roll_number: str | None = None
