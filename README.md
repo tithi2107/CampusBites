@@ -41,6 +41,34 @@ npm run dev
 
 The app is now at `http://localhost:5173`.
 
+## Auth API
+
+All routes are prefixed with `/api`. Full interactive documentation is at
+`http://localhost:8000/docs`.
+
+| Method | Path | Auth required | Notes |
+|---|---|---|---|
+| POST | `/auth/register` | No | Always creates a `student` account. Staff accounts only come from the seed script. |
+| POST | `/auth/login` | No | |
+| GET | `/auth/me` | Yes (any role) | Returns the logged-in user's profile. |
+| GET | `/auth/staff-ping` | Yes (staff only) | Temporary route used to prove the staff-only role guard works; will be removed once a real staff-only feature exists. |
+
+**`POST /auth/register`** — body: `{ name, email, password, roll_number }` → `200` with
+`TokenResponse` (see below), or `400` if the email is already registered, or `422` on
+validation errors (e.g. password under 6 characters).
+
+**`POST /auth/login`** — body: `{ email, password }` → `200` with `TokenResponse`, or
+`401` on incorrect credentials.
+
+**`TokenResponse`** shape: `{ access_token, token_type: "bearer", role, name }`. Send
+the token back as `Authorization: Bearer <access_token>` on any authenticated request.
+
+**`GET /auth/me`** → `200` with `UserPublic`: `{ id, name, email, role, roll_number }`,
+or `401` if the token is missing/invalid/expired.
+
+Staff-only routes (checked by the backend, not just hidden in the UI) return `401` if
+there's no valid token at all, and `403` if the token belongs to a non-staff user.
+
 ## Branching and Commits
 
 - Feature branches: `feature/<short-name>` (e.g. `feature/menu-management`), fixes:
