@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { UtensilsCrossed } from 'lucide-react';
-import apiClient from '../../api/client';
+import { getMenu } from '../../api/menu';
 import FoodCard from '../../components/FoodCard';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
@@ -11,7 +11,7 @@ export default function MenuPage() {
   const [category, setCategory] = useState('All');
 
   useEffect(() => {
-    apiClient.get('/menu').then((r) => setMenu(r.data)).finally(() => setIsLoading(false));
+    getMenu().then(setMenu).finally(() => setIsLoading(false));
   }, []);
 
   if (isLoading) return <LoadingSpinner />;
