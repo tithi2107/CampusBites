@@ -5,13 +5,18 @@ Development-only seed script. Run with:  python -m app.scripts.seed_data
 This wipes and recreates sample data so it's safe to re-run as often as you like
 during development. Never run this against a production database.
 """
+from datetime import date
+
 from app.auth import hash_password
-from app.database import ensure_indexes, users
+from app.database import ensure_indexes, menu_items, users
+
+TODAY = date.today().isoformat()
 
 
 def seed():
     print("Clearing existing data...")
     users.delete_many({})
+    menu_items.delete_many({})
 
     print("Creating indexes...")
     ensure_indexes()
@@ -36,6 +41,31 @@ def seed():
             **student,
             "password_hash": hash_password("student123"),
             "role": "student",
+        })
+
+    print("Creating menu items...")
+    menu = [
+        {"name": "Veg Sandwich", "description": "Grilled sandwich with fresh vegetables", "price": 40, "category": "Snacks"},
+        {"name": "Samosa", "description": "Crispy fried pastry with spiced potato filling", "price": 15, "category": "Snacks"},
+        {"name": "Masala Dosa", "description": "Crispy rice crepe with spiced potato filling", "price": 60, "category": "Meals"},
+        {"name": "Veg Thali", "description": "Rice, dal, two curries, roti, and salad", "price": 90, "category": "Meals"},
+        {"name": "Cheese Pizza", "description": "Personal-size pizza with mozzarella cheese", "price": 110, "category": "Meals"},
+        {"name": "Burger", "description": "Veg patty burger with cheese and lettuce", "price": 70, "category": "Snacks"},
+        {"name": "Tea", "description": "Hot masala chai", "price": 10, "category": "Drinks"},
+        {"name": "Coffee", "description": "Filter coffee", "price": 15, "category": "Drinks"},
+        {"name": "Cold Coffee", "description": "Chilled coffee with ice cream", "price": 45, "category": "Drinks"},
+        {"name": "Fresh Juice", "description": "Seasonal fruit juice", "price": 35, "category": "Drinks"},
+        {"name": "Idli Sambhar", "description": "Steamed rice cakes with sambhar and chutney", "price": 40, "category": "Breakfast"},
+        {"name": "Poha", "description": "Flattened rice with peanuts and spices", "price": 30, "category": "Breakfast"},
+        {"name": "Paneer Roll", "description": "Paneer tikka wrapped in a soft roti", "price": 55, "category": "Snacks"},
+    ]
+    for item in menu:
+        menu_items.insert_one({
+            **item,
+            "image_url": "",
+            "available_quantity": 25,
+            "is_available": True,
+            "available_date": TODAY,
         })
 
     print("\nSeed complete.\n")
