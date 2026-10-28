@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import MenuPage from './pages/student/MenuPage';
+import MenuManagementPage from './pages/staff/MenuManagementPage';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<div>Home</div>} />
             <Route path="student" element={<MenuPage />} />
+            <Route path="staff/menu" element={<MenuManagementPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
