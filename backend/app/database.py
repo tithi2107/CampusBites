@@ -13,6 +13,9 @@ orders = db["orders"]
 # reference), so a later price or menu change never rewrites the history of a past order.
 # Fields: student_id, items (list of {menu_item_id, name, price, quantity}), total_price,
 # pickup_slot_id, token (unique, used at the pickup counter), status, created_at.
+pickup_slots = db["pickup_slots"]
+# Fields: date, start_time, end_time, max_capacity, reserved_count (incremented atomically
+# on order placement so two students can't both grab the last spot), is_active.
 
 
 def ensure_indexes() -> None:
@@ -22,3 +25,5 @@ def ensure_indexes() -> None:
     menu_items.create_index([("available_date", ASCENDING)])
 
     orders.create_index("token", unique=True)
+
+    pickup_slots.create_index([("date", ASCENDING), ("start_time", ASCENDING)])
