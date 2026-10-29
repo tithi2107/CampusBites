@@ -1,28 +1,53 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
+
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
+
 import MenuPage from './pages/student/MenuPage';
+
 import MenuManagementPage from './pages/staff/MenuManagementPage';
 
-function App() {
+function HomeRedirect() {
+  const { user, isLoading } = useAuth();
+  if (isLoading) return null;
+  if (!user) return <LandingPage />;
+  return <Navigate to={user.role === 'staff' ? '/staff' : '/student'} replace />;
+}
+
+function StudentLayout({ title, children }) {
+  return (
+    <ProtectedRoute role="student">
+      <Layout role="student" title={title}>{children}</Layout>
+    </ProtectedRoute>
+  );
+}
+
+function StaffLayout({ title, children }) {
+  return (
+    <ProtectedRoute role="staff">
+      <Layout role="staff" title={title}>{children}</Layout>
+    </ProtectedRoute>
+  );
+}
+
+export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<HomeRedirect />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route element={<Layout />}>
-            <Route path="/student" element={<MenuPage />} />
-            <Route path="/staff/menu" element={<MenuManagementPage />} />
-          </Route>
+
+          <Route path="/student/menu" element={<StudentLayout title="Menu"><MenuPage /></StudentLayout>} />
+
+          <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
   );
 }
-
-export default App;
