@@ -11,8 +11,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.auth import hash_password
-from app.database import client, db, ensure_indexes, users
+from app.database import client, db, ensure_indexes, menu_items, pickup_slots, users
 from app.main import app
+
+TEST_DATE = "2030-01-01"
 
 
 @pytest.fixture(autouse=True)
@@ -70,3 +72,35 @@ def auth_headers(api_client: TestClient, email: str, password: str = "password12
     response = api_client.post("/api/auth/login", json={"email": email, "password": password})
     token = response.json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def pickup_slot():
+    slot_doc = {
+        "date": TEST_DATE,
+        "start_time": "12:00",
+        "end_time": "12:15",
+        "max_capacity": 2,
+        "reserved_count": 0,
+        "is_active": True,
+    }
+    result = pickup_slots.insert_one(slot_doc)
+    slot_doc["_id"] = result.inserted_id
+    return slot_doc
+
+
+@pytest.fixture
+def menu_item():
+    item_doc = {
+        "name": "Veg Sandwich",
+        "description": "Tasty",
+        "price": 40,
+        "image_url": "",
+        "category": "Snacks",
+        "available_quantity": 5,
+        "is_available": True,
+        "available_date": TEST_DATE,
+    }
+    result = menu_items.insert_one(item_doc)
+    item_doc["_id"] = result.inserted_id
+    return item_doc
