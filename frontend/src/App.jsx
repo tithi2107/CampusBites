@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 
@@ -8,6 +9,7 @@ import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 
 import MenuPage from './pages/student/MenuPage';
+import CartPage from './pages/student/CartPage';
 
 import MenuManagementPage from './pages/staff/MenuManagementPage';
 
@@ -37,17 +39,20 @@ function StaffLayout({ title, children }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomeRedirect />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+      <CartProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<HomeRedirect />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
 
-          <Route path="/student/menu" element={<StudentLayout title="Menu"><MenuPage /></StudentLayout>} />
+            <Route path="/student/menu" element={<StudentLayout title="Menu"><MenuPage /></StudentLayout>} />
+            <Route path="/student/cart" element={<StudentLayout title="Cart"><CartPage /></StudentLayout>} />
 
-          <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
-        </Routes>
-      </BrowserRouter>
+            <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
+          </Routes>
+        </BrowserRouter>
+      </CartProvider>
     </AuthProvider>
   );
 }
