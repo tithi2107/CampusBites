@@ -11,6 +11,7 @@ import RegisterPage from './pages/auth/RegisterPage';
 import MenuPage from './pages/student/MenuPage';
 import CartPage from './pages/student/CartPage';
 import CheckoutPage from './pages/student/CheckoutPage';
+import OrderConfirmationPage from './pages/student/OrderConfirmationPage';
 
 import MenuManagementPage from './pages/staff/MenuManagementPage';
 import PickupSlotManagementPage from './pages/staff/PickupSlotManagementPage';
@@ -51,6 +52,7 @@ export default function App() {
             <Route path="/student/menu" element={<StudentLayout title="Menu"><MenuPage /></StudentLayout>} />
             <Route path="/student/cart" element={<StudentLayout title="Cart"><CartPage /></StudentLayout>} />
             <Route path="/student/checkout" element={<StudentLayout title="Checkout"><CheckoutPage /></StudentLayout>} />
+            <Route path="/student/order-confirmation/:orderId" element={<StudentLayout title="Order Confirmed"><OrderConfirmationPage /></StudentLayout>} />
 
             <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
             <Route path="/staff/pickup-slots" element={<StaffLayout title="Pickup Slot Management"><PickupSlotManagementPage /></StaffLayout>} />
