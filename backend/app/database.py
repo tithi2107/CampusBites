@@ -25,5 +25,8 @@ def ensure_indexes() -> None:
     menu_items.create_index([("available_date", ASCENDING)])
 
     orders.create_index("token", unique=True)
+    orders.create_index("student_id")
+    orders.create_index("status")
+    orders.create_index("created_at")
 
     pickup_slots.create_index([("date", ASCENDING), ("start_time", ASCENDING)])
