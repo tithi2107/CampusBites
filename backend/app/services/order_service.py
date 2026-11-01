@@ -16,9 +16,19 @@ from fastapi import HTTPException, status
 
 from app.config import settings
 from app.database import menu_items, orders, pickup_slots
+from app.models.order import ORDER_STATUSES
 from app.services.helpers import generate_token
 
 ACTIVE_STATUSES = ["Order Confirmed", "Preparing", "Ready for Pickup"]
+
+# Which status a given status is allowed to move to next.
+VALID_TRANSITIONS = {
+    "Order Confirmed": ["Preparing", "Cancelled"],
+    "Preparing": ["Ready for Pickup"],
+    "Ready for Pickup": ["Picked Up"],
+    "Picked Up": [],
+    "Cancelled": [],
+}
 
 
 def create_order(student: dict, items_payload: list, pickup_slot_id: str) -> dict:
@@ -120,3 +130,13 @@ def create_order(student: dict, items_payload: list, pickup_slot_id: str) -> dic
 
     order_doc["_id"] = result.inserted_id
     return order_doc
+
+
+def change_status(order: dict, new_status: str) -> None:
+    current_status = order["status"]
+    if new_status not in ORDER_STATUSES:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unknown order status")
+    if new_status not in VALID_TRANSITIONS.get(current_status, []):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, f"Cannot move an order from '{current_status}' to '{new_status}'")
+
+    orders.update_one({"_id": order["_id"]}, {"$set": {"status": new_status}})

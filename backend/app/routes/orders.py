@@ -1,12 +1,15 @@
-"""Order placement."""
+"""Order placement, tracking, and status updates."""
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, status
+from bson import ObjectId
+from bson.errors import InvalidId
+from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.dependencies import require_student
-from app.models.order import OrderCreate
+from app.database import orders
+from app.dependencies import get_current_user, require_staff, require_student
+from app.models.order import OrderCreate, OrderStatusUpdate
 from app.services.helpers import serialize_doc
-from app.services.order_service import create_order
+from app.services.order_service import change_status, create_order
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
 
@@ -20,7 +23,39 @@ def _serialize_order(order: dict) -> dict:
     return doc
 
 
+def _find_order_or_404(order_id: str) -> dict:
+    try:
+        order = orders.find_one({"_id": ObjectId(order_id)})
+    except InvalidId:
+        order = None
+    if order is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Order not found")
+    return order
+
+
 @router.post("", status_code=status.HTTP_201_CREATED)
 def place_order(payload: OrderCreate, student: dict = Depends(require_student)):
     order = create_order(student, payload.items, payload.pickup_slot_id)
     return _serialize_order(order)
+
+
+@router.get("/my")
+def list_my_orders(student: dict = Depends(require_student)):
+    my_orders = orders.find({"student_id": ObjectId(student["_id"])}).sort("created_at", -1)
+    return [_serialize_order(order) for order in my_orders]
+
+
+@router.get("/{order_id}")
+def get_order(order_id: str, current_user: dict = Depends(get_current_user)):
+    order = _find_order_or_404(order_id)
+    # Students may only view their own orders; staff may view any order.
+    if current_user["role"] == "student" and str(order["student_id"]) != current_user["_id"]:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You cannot view another student's order")
+    return _serialize_order(order)
+
+
+@router.patch("/{order_id}/status")
+def update_status(order_id: str, payload: OrderStatusUpdate, staff: dict = Depends(require_staff)):
+    order = _find_order_or_404(order_id)
+    change_status(order, payload.status)
+    return _serialize_order(_find_order_or_404(order_id))
