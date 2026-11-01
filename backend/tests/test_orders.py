@@ -44,3 +44,26 @@ def test_pickup_slot_capacity_is_enforced(api_client, staff_user, menu_item, pic
     headers = auth_headers(api_client, "student3@test.com")
     response = _place_order(api_client, headers, menu_item, pickup_slot)
     assert response.status_code == 400
+
+
+def test_invalid_status_transition_is_rejected(api_client, student_user, staff_user, menu_item, pickup_slot):
+    student_headers = auth_headers(api_client, student_user["email"])
+    staff_headers = auth_headers(api_client, staff_user["email"])
+    order = _place_order(api_client, student_headers, menu_item, pickup_slot).json()
+
+    # Cannot jump straight from Order Confirmed to Picked Up
+    response = api_client.patch(f"/api/orders/{order['id']}/status", json={"status": "Picked Up"}, headers=staff_headers)
+    assert response.status_code == 400
+
+
+def test_student_cannot_view_another_students_order(api_client, student_user, menu_item, pickup_slot):
+    headers = auth_headers(api_client, student_user["email"])
+    order = _place_order(api_client, headers, menu_item, pickup_slot).json()
+
+    api_client.post("/api/auth/register", json={
+        "name": "Other", "email": "other@test.com", "password": "password123", "roll_number": "T9",
+    })
+    other_headers = auth_headers(api_client, "other@test.com")
+
+    response = api_client.get(f"/api/orders/{order['id']}", headers=other_headers)
+    assert response.status_code == 403
