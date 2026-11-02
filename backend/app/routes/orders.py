@@ -3,7 +3,7 @@ from datetime import datetime
 
 from bson import ObjectId
 from bson.errors import InvalidId
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.database import orders
 from app.dependencies import get_current_user, require_staff, require_student
@@ -43,6 +43,21 @@ def place_order(payload: OrderCreate, student: dict = Depends(require_student)):
 def list_my_orders(student: dict = Depends(require_student)):
     my_orders = orders.find({"student_id": ObjectId(student["_id"])}).sort("created_at", -1)
     return [_serialize_order(order) for order in my_orders]
+
+
+@router.get("")
+def list_all_orders(
+    status_filter: str | None = Query(default=None, alias="status"),
+    date: str | None = Query(default=None, description="Filter by pickup date YYYY-MM-DD"),
+    staff: dict = Depends(require_staff),
+):
+    query: dict = {}
+    if status_filter:
+        query["status"] = status_filter
+    if date:
+        query["pickup_date"] = date
+    all_orders = orders.find(query).sort([("pickup_date", 1), ("pickup_start_time", 1)])
+    return [_serialize_order(order) for order in all_orders]
 
 
 @router.get("/{order_id}")
