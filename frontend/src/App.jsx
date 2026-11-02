@@ -15,9 +15,12 @@ import OrderConfirmationPage from './pages/student/OrderConfirmationPage';
 import MyOrdersPage from './pages/student/MyOrdersPage';
 import OrderDetailsPage from './pages/student/OrderDetailsPage';
 import OrderHistoryPage from './pages/student/OrderHistoryPage';
+import StudentDashboard from './pages/student/StudentDashboard';
+import ProfilePage from './pages/student/ProfilePage';
 
 import MenuManagementPage from './pages/staff/MenuManagementPage';
 import PickupSlotManagementPage from './pages/staff/PickupSlotManagementPage';
+import KitchenQueuePage from './pages/staff/KitchenQueuePage';
 
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
@@ -52,6 +55,7 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
+            <Route path="/student" element={<StudentLayout title="Dashboard"><StudentDashboard /></StudentLayout>} />
             <Route path="/student/menu" element={<StudentLayout title="Menu"><MenuPage /></StudentLayout>} />
             <Route path="/student/cart" element={<StudentLayout title="Cart"><CartPage /></StudentLayout>} />
             <Route path="/student/checkout" element={<StudentLayout title="Checkout"><CheckoutPage /></StudentLayout>} />
@@ -59,8 +63,10 @@ export default function App() {
             <Route path="/student/orders" element={<StudentLayout title="My Orders"><MyOrdersPage /></StudentLayout>} />
             <Route path="/student/orders/:orderId" element={<StudentLayout title="Order Details"><OrderDetailsPage /></StudentLayout>} />
             <Route path="/student/history" element={<StudentLayout title="Order History"><OrderHistoryPage /></StudentLayout>} />
+            <Route path="/student/profile" element={<StudentLayout title="Profile"><ProfilePage /></StudentLayout>} />
 
             <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
+            <Route path="/staff/kitchen" element={<StaffLayout title="Kitchen Queue"><KitchenQueuePage /></StaffLayout>} />
             <Route path="/staff/pickup-slots" element={<StaffLayout title="Pickup Slot Management"><PickupSlotManagementPage /></StaffLayout>} />
           </Routes>
         </BrowserRouter>
