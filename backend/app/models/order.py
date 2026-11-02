@@ -24,3 +24,7 @@ class OrderCreate(BaseModel):
 
 class OrderStatusUpdate(BaseModel):
     status: str
+
+
+class TokenVerifyRequest(BaseModel):
+    token: str

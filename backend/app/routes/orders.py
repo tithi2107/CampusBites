@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.database import orders
 from app.dependencies import get_current_user, require_staff, require_student
-from app.models.order import OrderCreate, OrderStatusUpdate
+from app.models.order import OrderCreate, OrderStatusUpdate, TokenVerifyRequest
 from app.services.helpers import serialize_doc
 from app.services.order_service import change_status, create_order
 
@@ -58,6 +58,14 @@ def list_all_orders(
         query["pickup_date"] = date
     all_orders = orders.find(query).sort([("pickup_date", 1), ("pickup_start_time", 1)])
     return [_serialize_order(order) for order in all_orders]
+
+
+@router.post("/verify-token")
+def verify_token(payload: TokenVerifyRequest, staff: dict = Depends(require_staff)):
+    order = orders.find_one({"token": payload.token.strip().upper()})
+    if order is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No order found with this token")
+    return _serialize_order(order)
 
 
 @router.get("/{order_id}")

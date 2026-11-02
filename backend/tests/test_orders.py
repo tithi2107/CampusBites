@@ -67,3 +67,29 @@ def test_student_cannot_view_another_students_order(api_client, student_user, me
 
     response = api_client.get(f"/api/orders/{order['id']}", headers=other_headers)
     assert response.status_code == 403
+
+
+def test_verify_token_finds_order(api_client, student_user, staff_user, menu_item, pickup_slot):
+    student_headers = auth_headers(api_client, student_user["email"])
+    staff_headers = auth_headers(api_client, staff_user["email"])
+    order = _place_order(api_client, student_headers, menu_item, pickup_slot).json()
+
+    response = api_client.post("/api/orders/verify-token", json={"token": order["token"]}, headers=staff_headers)
+    assert response.status_code == 200
+    assert response.json()["id"] == order["id"]
+
+
+def test_token_cannot_be_collected_twice(api_client, student_user, staff_user, menu_item, pickup_slot):
+    student_headers = auth_headers(api_client, student_user["email"])
+    staff_headers = auth_headers(api_client, staff_user["email"])
+    order = _place_order(api_client, student_headers, menu_item, pickup_slot).json()
+    order_id = order["id"]
+
+    api_client.patch(f"/api/orders/{order_id}/status", json={"status": "Preparing"}, headers=staff_headers)
+    api_client.patch(f"/api/orders/{order_id}/status", json={"status": "Ready for Pickup"}, headers=staff_headers)
+
+    first = api_client.patch(f"/api/orders/{order_id}/status", json={"status": "Picked Up"}, headers=staff_headers)
+    assert first.status_code == 200
+
+    second = api_client.patch(f"/api/orders/{order_id}/status", json={"status": "Picked Up"}, headers=staff_headers)
+    assert second.status_code == 400
