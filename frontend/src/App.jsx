@@ -21,6 +21,8 @@ import ProfilePage from './pages/student/ProfilePage';
 import MenuManagementPage from './pages/staff/MenuManagementPage';
 import PickupSlotManagementPage from './pages/staff/PickupSlotManagementPage';
 import KitchenQueuePage from './pages/staff/KitchenQueuePage';
+import OrderManagementPage from './pages/staff/OrderManagementPage';
+import TokenVerificationPage from './pages/staff/TokenVerificationPage';
 
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
@@ -66,7 +68,9 @@ export default function App() {
             <Route path="/student/profile" element={<StudentLayout title="Profile"><ProfilePage /></StudentLayout>} />
 
             <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
+            <Route path="/staff/orders" element={<StaffLayout title="Order Management"><OrderManagementPage /></StaffLayout>} />
             <Route path="/staff/kitchen" element={<StaffLayout title="Kitchen Queue"><KitchenQueuePage /></StaffLayout>} />
+            <Route path="/staff/verify-token" element={<StaffLayout title="Token Verification"><TokenVerificationPage /></StaffLayout>} />
             <Route path="/staff/pickup-slots" element={<StaffLayout title="Pickup Slot Management"><PickupSlotManagementPage /></StaffLayout>} />
           </Routes>
         </BrowserRouter>
