@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
-import { getOrder } from "../../api/orders";
+import { getOrder, cancelOrder } from "../../api/orders";
 import { getErrorMessage } from "../../api/client";
 import StatusBadge from "../../components/StatusBadge";
 import LoadingSpinner from "../../components/LoadingSpinner";
+import ConfirmDialog from "../../components/ConfirmDialog";
 
 const STEPS = ["Order Confirmed", "Preparing", "Ready for Pickup", "Picked Up"];
 
@@ -12,6 +13,7 @@ export default function OrderDetailsPage() {
   const { orderId } = useParams();
   const [order, setOrder] = useState(null);
   const [error, setError] = useState("");
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
 
   function load() {
     getOrder(orderId).then(setOrder).catch((err) => setError(getErrorMessage(err)));
@@ -25,6 +27,17 @@ export default function OrderDetailsPage() {
   if (!order) return <LoadingSpinner />;
 
   const currentStepIndex = STEPS.indexOf(order.status);
+
+  async function handleCancel() {
+    try {
+      await cancelOrder(order.id);
+      setShowCancelConfirm(false);
+      load();
+    } catch (err) {
+      setError(getErrorMessage(err));
+      setShowCancelConfirm(false);
+    }
+  }
 
   return (
     <div className="card" style={{ maxWidth: 600 }}>
@@ -66,7 +79,21 @@ export default function OrderDetailsPage() {
 
       <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
         <button className="btn btn-secondary" onClick={load}><RefreshCw size={14} /> Refresh</button>
+        {order.status === "Order Confirmed" && (
+          <button className="btn btn-danger" onClick={() => setShowCancelConfirm(true)}>Cancel Order</button>
+        )}
       </div>
+
+      {showCancelConfirm && (
+        <ConfirmDialog
+          title="Cancel this order?"
+          message="This cannot be undone. Your pickup slot and item stock will be released."
+          confirmLabel="Cancel Order"
+          danger
+          onConfirm={handleCancel}
+          onCancel={() => setShowCancelConfirm(false)}
+        />
+      )}
     </div>
   );
 }
