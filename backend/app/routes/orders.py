@@ -9,7 +9,7 @@ from app.database import orders
 from app.dependencies import get_current_user, require_staff, require_student
 from app.models.order import OrderCreate, OrderStatusUpdate, TokenVerifyRequest
 from app.services.helpers import serialize_doc
-from app.services.order_service import change_status, create_order
+from app.services.order_service import cancel_order, change_status, create_order
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
 
@@ -75,6 +75,15 @@ def get_order(order_id: str, current_user: dict = Depends(get_current_user)):
     if current_user["role"] == "student" and str(order["student_id"]) != current_user["_id"]:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "You cannot view another student's order")
     return _serialize_order(order)
+
+
+@router.post("/{order_id}/cancel")
+def cancel(order_id: str, student: dict = Depends(require_student)):
+    order = _find_order_or_404(order_id)
+    if str(order["student_id"]) != student["_id"]:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You cannot cancel another student's order")
+    cancel_order(order)
+    return _serialize_order(_find_order_or_404(order_id))
 
 
 @router.patch("/{order_id}/status")

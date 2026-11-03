@@ -140,3 +140,18 @@ def change_status(order: dict, new_status: str) -> None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, f"Cannot move an order from '{current_status}' to '{new_status}'")
 
     orders.update_one({"_id": order["_id"]}, {"$set": {"status": new_status}})
+
+
+def cancel_order(order: dict) -> None:
+    """Students may only cancel while the order is still 'Order Confirmed'. Releases the slot and stock."""
+    if order["status"] != "Order Confirmed":
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "This order can no longer be cancelled because preparation has started")
+
+    _release_slot_and_restock(order)
+    orders.update_one({"_id": order["_id"]}, {"$set": {"status": "Cancelled"}})
+
+
+def _release_slot_and_restock(order: dict) -> None:
+    pickup_slots.update_one({"_id": order["pickup_slot_id"]}, {"$inc": {"reserved_count": -1}})
+    for item in order["items"]:
+        menu_items.update_one({"_id": ObjectId(item["menu_item_id"])}, {"$inc": {"available_quantity": item["quantity"]}})
