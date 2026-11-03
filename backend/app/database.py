@@ -16,6 +16,10 @@ orders = db["orders"]
 pickup_slots = db["pickup_slots"]
 # Fields: date, start_time, end_time, max_capacity, reserved_count (incremented atomically
 # on order placement so two students can't both grab the last spot), is_active.
+inventory_items = db["inventory_items"]
+# Raw ingredient stock, tracked separately from menu item availability (no automatic
+# recipe-to-ingredient deduction). Fields: name, quantity, unit, minimum_stock_level,
+# is_available, last_updated.
 
 
 def ensure_indexes() -> None:
@@ -30,3 +34,5 @@ def ensure_indexes() -> None:
     orders.create_index("created_at")
 
     pickup_slots.create_index([("date", ASCENDING), ("start_time", ASCENDING)])
+
+    inventory_items.create_index("name")

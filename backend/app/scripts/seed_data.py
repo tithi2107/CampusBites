@@ -8,7 +8,7 @@ during development. Never run this against a production database.
 from datetime import date
 
 from app.auth import hash_password
-from app.database import ensure_indexes, menu_items, users
+from app.database import ensure_indexes, inventory_items, menu_items, users
 
 TODAY = date.today().isoformat()
 
@@ -17,6 +17,7 @@ def seed():
     print("Clearing existing data...")
     users.delete_many({})
     menu_items.delete_many({})
+    inventory_items.delete_many({})
 
     print("Creating indexes...")
     ensure_indexes()
@@ -67,6 +68,17 @@ def seed():
             "is_available": True,
             "available_date": TODAY,
         })
+
+    print("Creating inventory items...")
+    inventory = [
+        {"name": "Rice", "quantity": 50, "unit": "kg", "minimum_stock_level": 10},
+        {"name": "Wheat Flour", "quantity": 40, "unit": "kg", "minimum_stock_level": 10},
+        {"name": "Milk", "quantity": 30, "unit": "litre", "minimum_stock_level": 15},
+        {"name": "Paneer", "quantity": 8, "unit": "kg", "minimum_stock_level": 5},
+        {"name": "Cooking Oil", "quantity": 20, "unit": "litre", "minimum_stock_level": 5},
+    ]
+    for item in inventory:
+        inventory_items.insert_one({**item, "is_available": True, "last_updated": TODAY})
 
     print("\nSeed complete.\n")
     print("Development login credentials:")
