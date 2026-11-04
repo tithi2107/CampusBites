@@ -23,6 +23,7 @@ import PickupSlotManagementPage from './pages/staff/PickupSlotManagementPage';
 import KitchenQueuePage from './pages/staff/KitchenQueuePage';
 import OrderManagementPage from './pages/staff/OrderManagementPage';
 import TokenVerificationPage from './pages/staff/TokenVerificationPage';
+import InventoryManagementPage from './pages/staff/InventoryManagementPage';
 
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
@@ -72,6 +73,7 @@ export default function App() {
             <Route path="/staff/kitchen" element={<StaffLayout title="Kitchen Queue"><KitchenQueuePage /></StaffLayout>} />
             <Route path="/staff/verify-token" element={<StaffLayout title="Token Verification"><TokenVerificationPage /></StaffLayout>} />
             <Route path="/staff/pickup-slots" element={<StaffLayout title="Pickup Slot Management"><PickupSlotManagementPage /></StaffLayout>} />
+            <Route path="/staff/inventory" element={<StaffLayout title="Inventory Management"><InventoryManagementPage /></StaffLayout>} />
           </Routes>
         </BrowserRouter>
       </CartProvider>
