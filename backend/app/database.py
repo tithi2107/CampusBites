@@ -20,6 +20,9 @@ inventory_items = db["inventory_items"]
 # Raw ingredient stock, tracked separately from menu item availability (no automatic
 # recipe-to-ingredient deduction). Fields: name, quantity, unit, minimum_stock_level,
 # is_available, last_updated.
+stock_transactions = db["stock_transactions"]
+# A log entry per stock addition (e.g. a delivery). Fields: inventory_item_id,
+# quantity_added, recorded_by, created_at.
 
 
 def ensure_indexes() -> None:
