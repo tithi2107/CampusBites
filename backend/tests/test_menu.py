@@ -30,3 +30,19 @@ def test_menu_item_reports_zero_quantity_when_out_of_stock(api_client, staff_use
     response = api_client.get(f"/api/menu/{created['id']}")
     assert response.status_code == 200
     assert response.json()["available_quantity"] == 0
+
+
+def test_inventory_rejects_negative_quantity(api_client, staff_user):
+    headers = auth_headers(api_client, staff_user["email"])
+    response = api_client.post("/api/inventory", json={
+        "name": "Rice", "quantity": -5, "unit": "kg", "minimum_stock_level": 10,
+    }, headers=headers)
+    assert response.status_code == 422
+
+
+def test_inventory_rejects_invalid_unit(api_client, staff_user):
+    headers = auth_headers(api_client, staff_user["email"])
+    response = api_client.post("/api/inventory", json={
+        "name": "Rice", "quantity": 10, "unit": "", "minimum_stock_level": 10,
+    }, headers=headers)
+    assert response.status_code == 422
