@@ -23,6 +23,12 @@ inventory_items = db["inventory_items"]
 stock_transactions = db["stock_transactions"]
 # A log entry per stock addition (e.g. a delivery). Fields: inventory_item_id,
 # quantity_added, recorded_by, created_at.
+wastage_records = db["wastage_records"]
+# Fields: food_name, wasted_quantity, date, reason, notes, created_at. Entries come from
+# manual staff logging or are auto-logged when an order goes unclaimed (see no-show handling).
+feedback = db["feedback"]
+# One per order (unique on order_id), submitted only after pickup. Fields: order_id,
+# student_id, rating, comment, created_at.
 
 
 def ensure_indexes() -> None:
@@ -39,3 +45,7 @@ def ensure_indexes() -> None:
     pickup_slots.create_index([("date", ASCENDING), ("start_time", ASCENDING)])
 
     inventory_items.create_index("name")
+
+    wastage_records.create_index("date")
+
+    feedback.create_index("order_id", unique=True)
