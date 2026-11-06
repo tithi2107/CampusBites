@@ -17,6 +17,7 @@ import OrderDetailsPage from './pages/student/OrderDetailsPage';
 import OrderHistoryPage from './pages/student/OrderHistoryPage';
 import StudentDashboard from './pages/student/StudentDashboard';
 import ProfilePage from './pages/student/ProfilePage';
+import FeedbackPage from './pages/student/FeedbackPage';
 
 import MenuManagementPage from './pages/staff/MenuManagementPage';
 import PickupSlotManagementPage from './pages/staff/PickupSlotManagementPage';
@@ -68,6 +69,7 @@ export default function App() {
             <Route path="/student/orders" element={<StudentLayout title="My Orders"><MyOrdersPage /></StudentLayout>} />
             <Route path="/student/orders/:orderId" element={<StudentLayout title="Order Details"><OrderDetailsPage /></StudentLayout>} />
             <Route path="/student/history" element={<StudentLayout title="Order History"><OrderHistoryPage /></StudentLayout>} />
+            <Route path="/student/feedback" element={<StudentLayout title="Feedback"><FeedbackPage /></StudentLayout>} />
             <Route path="/student/profile" element={<StudentLayout title="Profile"><ProfilePage /></StudentLayout>} />
 
             <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />

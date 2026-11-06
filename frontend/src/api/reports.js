@@ -6,3 +6,6 @@ export const getOrderSalesRecords = (date) => apiClient.get("/sales/orders", { p
 export const getWastage = (date) => apiClient.get("/wastage", { params: date ? { date } : {} }).then((r) => r.data);
 export const createWastageRecord = (payload) => apiClient.post("/wastage", payload).then((r) => r.data);
 export const deleteWastageRecord = (id) => apiClient.delete(`/wastage/${id}`);
+
+export const getMyFeedback = () => apiClient.get("/feedback/my").then((r) => r.data);
+export const submitFeedback = (payload) => apiClient.post("/feedback", payload).then((r) => r.data);
