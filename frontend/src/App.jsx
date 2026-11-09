@@ -27,6 +27,7 @@ import TokenVerificationPage from './pages/staff/TokenVerificationPage';
 import InventoryManagementPage from './pages/staff/InventoryManagementPage';
 import SalesRecordsPage from './pages/staff/SalesRecordsPage';
 import FoodWastagePage from './pages/staff/FoodWastagePage';
+import StudentFeedbackPage from './pages/staff/StudentFeedbackPage';
 
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
@@ -80,6 +81,7 @@ export default function App() {
             <Route path="/staff/inventory" element={<StaffLayout title="Inventory Management"><InventoryManagementPage /></StaffLayout>} />
             <Route path="/staff/sales" element={<StaffLayout title="Sales Records"><SalesRecordsPage /></StaffLayout>} />
             <Route path="/staff/wastage" element={<StaffLayout title="Food Wastage"><FoodWastagePage /></StaffLayout>} />
+            <Route path="/staff/feedback" element={<StaffLayout title="Student Feedback"><StudentFeedbackPage /></StaffLayout>} />
           </Routes>
         </BrowserRouter>
       </CartProvider>
