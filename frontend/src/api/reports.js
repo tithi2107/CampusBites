@@ -10,3 +10,6 @@ export const deleteWastageRecord = (id) => apiClient.delete(`/wastage/${id}`);
 export const getMyFeedback = () => apiClient.get("/feedback/my").then((r) => r.data);
 export const submitFeedback = (payload) => apiClient.post("/feedback", payload).then((r) => r.data);
 export const getAllFeedback = () => apiClient.get("/feedback").then((r) => r.data);
+
+export const setStudentRestriction = (studentId, is_restricted) =>
+  apiClient.patch(`/staff/students/${studentId}/restriction`, { is_restricted }).then((r) => r.data);

@@ -28,6 +28,7 @@ import InventoryManagementPage from './pages/staff/InventoryManagementPage';
 import SalesRecordsPage from './pages/staff/SalesRecordsPage';
 import FoodWastagePage from './pages/staff/FoodWastagePage';
 import StudentFeedbackPage from './pages/staff/StudentFeedbackPage';
+import NoShowManagementPage from './pages/staff/NoShowManagementPage';
 
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
@@ -82,6 +83,7 @@ export default function App() {
             <Route path="/staff/sales" element={<StaffLayout title="Sales Records"><SalesRecordsPage /></StaffLayout>} />
             <Route path="/staff/wastage" element={<StaffLayout title="Food Wastage"><FoodWastagePage /></StaffLayout>} />
             <Route path="/staff/feedback" element={<StaffLayout title="Student Feedback"><StudentFeedbackPage /></StaffLayout>} />
+            <Route path="/staff/no-shows" element={<StaffLayout title="No-Show Management"><NoShowManagementPage /></StaffLayout>} />
           </Routes>
         </BrowserRouter>
       </CartProvider>
