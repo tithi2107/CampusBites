@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.auth import create_access_token, hash_password, verify_password
 from app.database import users
-from app.dependencies import get_current_user, require_staff
+from app.dependencies import get_current_user
 from app.models.user import LoginRequest, StudentRegister, TokenResponse, UserPublic
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -21,6 +21,8 @@ def register(payload: StudentRegister):
         "password_hash": hash_password(payload.password),
         "role": "student",
         "roll_number": payload.roll_number,
+        "is_restricted": False,
+        "no_show_count": 0,
     }
     result = users.insert_one(user_doc)
 
@@ -46,11 +48,6 @@ def get_me(current_user: dict = Depends(get_current_user)):
         email=current_user["email"],
         role=current_user["role"],
         roll_number=current_user.get("roll_number"),
+        is_restricted=current_user.get("is_restricted", False),
+        no_show_count=current_user.get("no_show_count", 0),
     )
-
-
-@router.get("/staff-ping")
-def staff_ping(current_user: dict = Depends(require_staff)):
-    """Temporary staff-only route used to prove the role guard works before any real
-    staff-only feature (menu management, etc.) exists. Remove once one does."""
-    return {"ok": True}

@@ -1,13 +1,14 @@
 """Pydantic schemas for orders."""
 from pydantic import BaseModel, Field
 
-# Statuses, in their normal forward progression. "Cancelled" is a terminal state
-# reachable from "Order Confirmed" (see services/order_service.py).
+# Statuses, in their normal forward progression. "Cancelled" and "Not Picked Up"
+# are terminal states reachable from the earlier statuses (see services/order_service.py).
 ORDER_STATUSES = [
     "Order Confirmed",
     "Preparing",
     "Ready for Pickup",
     "Picked Up",
+    "Not Picked Up",
     "Cancelled",
 ]
 

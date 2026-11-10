@@ -29,6 +29,8 @@ def seed():
         "password_hash": hash_password("staff123"),
         "role": "staff",
         "roll_number": None,
+        "is_restricted": False,
+        "no_show_count": 0,
     })
 
     print("Creating student accounts...")
@@ -42,6 +44,8 @@ def seed():
             **student,
             "password_hash": hash_password("student123"),
             "role": "student",
+            "is_restricted": False,
+            "no_show_count": 0,
         })
 
     print("Creating menu items...")

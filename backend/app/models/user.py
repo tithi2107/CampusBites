@@ -27,3 +27,5 @@ class UserPublic(BaseModel):
     email: EmailStr
     role: str
     roll_number: str | None = None
+    is_restricted: bool = False
+    no_show_count: int = 0

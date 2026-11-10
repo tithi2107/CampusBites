@@ -5,7 +5,8 @@ from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from app.database import orders
+from app.config import settings
+from app.database import orders, users
 from app.dependencies import get_current_user, require_staff, require_student
 from app.models.order import OrderCreate, OrderStatusUpdate, TokenVerifyRequest
 from app.services.helpers import serialize_doc
@@ -60,6 +61,22 @@ def list_all_orders(
     return [_serialize_order(order) for order in all_orders]
 
 
+@router.get("/no-shows")
+def list_no_shows(staff: dict = Depends(require_staff)):
+    """Students with at least one no-show, most repeat offenders first."""
+    repeat_students = users.find({"no_show_count": {"$gt": 0}, "role": "student"}).sort("no_show_count", -1)
+    return [
+        {
+            "id": str(s["_id"]),
+            "name": s["name"],
+            "email": s["email"],
+            "no_show_count": s.get("no_show_count", 0),
+            "is_restricted": s.get("is_restricted", False),
+        }
+        for s in repeat_students
+    ]
+
+
 @router.post("/verify-token")
 def verify_token(payload: TokenVerifyRequest, staff: dict = Depends(require_staff)):
     order = orders.find_one({"token": payload.token.strip().upper()})
@@ -89,5 +106,20 @@ def cancel(order_id: str, student: dict = Depends(require_student)):
 @router.patch("/{order_id}/status")
 def update_status(order_id: str, payload: OrderStatusUpdate, staff: dict = Depends(require_staff)):
     order = _find_order_or_404(order_id)
+
+    if payload.status == "Not Picked Up":
+        _assert_grace_period_passed(order)
+
     change_status(order, payload.status)
     return _serialize_order(_find_order_or_404(order_id))
+
+
+def _assert_grace_period_passed(order: dict) -> None:
+    """Staff may only mark 'Not Picked Up' once the pickup window's grace period has elapsed."""
+    pickup_end = datetime.strptime(f"{order['pickup_date']} {order['pickup_end_time']}", "%Y-%m-%d %H:%M")
+    grace_deadline = pickup_end.timestamp() + settings.pickup_grace_period_minutes * 60
+    if datetime.now().timestamp() < grace_deadline:
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            f"Cannot mark as not picked up until {settings.pickup_grace_period_minutes} minutes after the pickup window ends",
+        )

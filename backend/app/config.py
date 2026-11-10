@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
 
     max_active_orders_per_student: int = 3
+    pickup_grace_period_minutes: int = 15
+    no_show_restriction_threshold: int = 3
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 

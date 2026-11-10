@@ -15,7 +15,7 @@ from bson import ObjectId
 from fastapi import HTTPException, status
 
 from app.config import settings
-from app.database import menu_items, orders, pickup_slots
+from app.database import menu_items, orders, pickup_slots, users, wastage_records
 from app.models.order import ORDER_STATUSES
 from app.services.helpers import generate_token
 
@@ -23,10 +23,11 @@ ACTIVE_STATUSES = ["Order Confirmed", "Preparing", "Ready for Pickup"]
 
 # Which status a given status is allowed to move to next.
 VALID_TRANSITIONS = {
-    "Order Confirmed": ["Preparing", "Cancelled"],
-    "Preparing": ["Ready for Pickup"],
-    "Ready for Pickup": ["Picked Up"],
+    "Order Confirmed": ["Preparing", "Cancelled", "Not Picked Up"],
+    "Preparing": ["Ready for Pickup", "Not Picked Up"],
+    "Ready for Pickup": ["Picked Up", "Not Picked Up"],
     "Picked Up": [],
+    "Not Picked Up": [],
     "Cancelled": [],
 }
 
@@ -139,7 +140,43 @@ def change_status(order: dict, new_status: str) -> None:
     if new_status not in VALID_TRANSITIONS.get(current_status, []):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, f"Cannot move an order from '{current_status}' to '{new_status}'")
 
+    if new_status == "Not Picked Up":
+        mark_not_picked_up(order)
+        return
+
     orders.update_one({"_id": order["_id"]}, {"$set": {"status": new_status}})
+
+
+def mark_not_picked_up(order: dict) -> None:
+    """
+    Staff-only action once the pickup grace period has passed.
+
+    Logic: the food was already prepared for this slot, so unlike a cancellation we do
+    NOT restore the menu item stock (it was effectively used/wasted). Instead we log a
+    wastage record per item with reason "Unclaimed order" so it shows up in the wastage
+    report. We DO release the pickup slot's reserved capacity, since that pickup window
+    is now over. We also increment the student's no-show count and auto-restrict them
+    once it reaches the configured threshold.
+    """
+    pickup_slots.update_one({"_id": order["pickup_slot_id"]}, {"$inc": {"reserved_count": -1}})
+
+    today = order["pickup_date"]
+    for item in order["items"]:
+        wastage_records.insert_one({
+            "food_name": item["name"],
+            "wasted_quantity": item["quantity"],
+            "date": today,
+            "reason": "Unclaimed order",
+            "notes": f"Auto-logged from unclaimed order token {order['token']}",
+            "created_at": datetime.now(timezone.utc),
+        })
+
+    orders.update_one({"_id": order["_id"]}, {"$set": {"status": "Not Picked Up"}})
+
+    users.update_one({"_id": order["student_id"]}, {"$inc": {"no_show_count": 1}})
+    student = users.find_one({"_id": order["student_id"]})
+    if student and student.get("no_show_count", 0) >= settings.no_show_restriction_threshold:
+        users.update_one({"_id": order["student_id"]}, {"$set": {"is_restricted": True}})
 
 
 def cancel_order(order: dict) -> None:

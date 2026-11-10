@@ -42,17 +42,17 @@ def test_me_returns_current_user(api_client, student_user):
 
 
 def test_staff_only_route_rejects_unauthenticated_request(api_client):
-    response = api_client.get("/api/auth/staff-ping")
+    response = api_client.get("/api/orders")
     assert response.status_code == 401
 
 
 def test_staff_only_route_rejects_student(api_client, student_user):
     headers = auth_headers(api_client, student_user["email"])
-    response = api_client.get("/api/auth/staff-ping", headers=headers)
+    response = api_client.get("/api/orders", headers=headers)
     assert response.status_code == 403
 
 
 def test_staff_only_route_allows_staff(api_client, staff_user):
     headers = auth_headers(api_client, staff_user["email"])
-    response = api_client.get("/api/auth/staff-ping", headers=headers)
+    response = api_client.get("/api/orders", headers=headers)
     assert response.status_code == 200
