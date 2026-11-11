@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.database import ensure_indexes
-from app.routes import auth, feedback, inventory, menu, orders, pickup_slots, sales, wastage
+from app.routes import auth, feedback, inventory, menu, orders, pickup_slots, sales, staff, wastage
 
 
 @asynccontextmanager
@@ -33,6 +33,7 @@ app.include_router(inventory.router)
 app.include_router(sales.router)
 app.include_router(wastage.router)
 app.include_router(feedback.router)
+app.include_router(staff.router)
 
 
 @app.get("/api/health")
