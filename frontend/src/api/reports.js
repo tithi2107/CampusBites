@@ -13,3 +13,5 @@ export const getAllFeedback = () => apiClient.get("/feedback").then((r) => r.dat
 
 export const setStudentRestriction = (studentId, is_restricted) =>
   apiClient.patch(`/staff/students/${studentId}/restriction`, { is_restricted }).then((r) => r.data);
+
+export const getDashboardSummary = () => apiClient.get("/staff/dashboard-summary").then((r) => r.data);

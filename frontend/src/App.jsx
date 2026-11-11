@@ -29,6 +29,7 @@ import SalesRecordsPage from './pages/staff/SalesRecordsPage';
 import FoodWastagePage from './pages/staff/FoodWastagePage';
 import StudentFeedbackPage from './pages/staff/StudentFeedbackPage';
 import NoShowManagementPage from './pages/staff/NoShowManagementPage';
+import StaffDashboard from './pages/staff/StaffDashboard';
 
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
@@ -74,6 +75,7 @@ export default function App() {
             <Route path="/student/feedback" element={<StudentLayout title="Feedback"><FeedbackPage /></StudentLayout>} />
             <Route path="/student/profile" element={<StudentLayout title="Profile"><ProfilePage /></StudentLayout>} />
 
+            <Route path="/staff" element={<StaffLayout title="Dashboard"><StaffDashboard /></StaffLayout>} />
             <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
             <Route path="/staff/orders" element={<StaffLayout title="Order Management"><OrderManagementPage /></StaffLayout>} />
             <Route path="/staff/kitchen" element={<StaffLayout title="Kitchen Queue"><KitchenQueuePage /></StaffLayout>} />
@@ -84,6 +86,8 @@ export default function App() {
             <Route path="/staff/wastage" element={<StaffLayout title="Food Wastage"><FoodWastagePage /></StaffLayout>} />
             <Route path="/staff/feedback" element={<StaffLayout title="Student Feedback"><StudentFeedbackPage /></StaffLayout>} />
             <Route path="/staff/no-shows" element={<StaffLayout title="No-Show Management"><NoShowManagementPage /></StaffLayout>} />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
       </CartProvider>
