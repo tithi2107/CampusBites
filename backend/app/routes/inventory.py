@@ -8,9 +8,17 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from app.database import inventory_items, stock_transactions
 from app.dependencies import require_staff
 from app.models.inventory import InventoryItemCreate, InventoryItemUpdate, StockAddRequest
+from app.patterns.factory import NotificationChannelFactory
+from app.patterns.observer import NotificationObserver, StockSubject
 from app.services.helpers import serialize_doc
 
 router = APIRouter(prefix="/api/inventory", tags=["inventory"])
+
+# Wired once at module load: the inventory manager's stock watcher, with an
+# in-app NotificationObserver attached so staff see low-stock alerts without
+# any route needing to know how that alert gets delivered or stored.
+_stock_subject = StockSubject()
+_stock_subject.attach(NotificationObserver(NotificationChannelFactory.create_channel("in_app")))
 
 
 def _find_item_or_404(item_id: str) -> dict:
@@ -40,7 +48,9 @@ def create_inventory_item(payload: InventoryItemCreate, staff: dict = Depends(re
     doc = payload.model_dump()
     doc["last_updated"] = date.today().isoformat()
     result = inventory_items.insert_one(doc)
-    return _serialize_with_low_stock_flag(inventory_items.find_one({"_id": result.inserted_id}))
+    item = inventory_items.find_one({"_id": result.inserted_id})
+    _stock_subject.notify_if_low(item)
+    return _serialize_with_low_stock_flag(item)
 
 
 @router.put("/{item_id}")
@@ -50,7 +60,9 @@ def update_inventory_item(item_id: str, payload: InventoryItemUpdate, staff: dic
     if updates:
         updates["last_updated"] = date.today().isoformat()
         inventory_items.update_one({"_id": ObjectId(item_id)}, {"$set": updates})
-    return _serialize_with_low_stock_flag(inventory_items.find_one({"_id": ObjectId(item_id)}))
+    item = inventory_items.find_one({"_id": ObjectId(item_id)})
+    _stock_subject.notify_if_low(item)
+    return _serialize_with_low_stock_flag(item)
 
 
 @router.post("/{item_id}/add-stock")
@@ -67,7 +79,9 @@ def add_stock(item_id: str, payload: StockAddRequest, staff: dict = Depends(requ
         "recorded_by": staff["name"],
         "created_at": datetime.now(timezone.utc),
     })
-    return _serialize_with_low_stock_flag(inventory_items.find_one({"_id": ObjectId(item_id)}))
+    item = inventory_items.find_one({"_id": ObjectId(item_id)})
+    _stock_subject.notify_if_low(item)
+    return _serialize_with_low_stock_flag(item)
 
 
 @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)

@@ -29,6 +29,9 @@ wastage_records = db["wastage_records"]
 feedback = db["feedback"]
 # One per order (unique on order_id), submitted only after pickup. Fields: order_id,
 # student_id, rating, comment, created_at.
+notifications = db["notifications"]
+# Low-stock alerts raised by the inventory manager's Observer pattern (see
+# app/patterns/observer.py). Fields: type, message, inventory_item_id, is_read, created_at.
 
 
 def ensure_indexes() -> None:
@@ -49,3 +52,5 @@ def ensure_indexes() -> None:
     wastage_records.create_index("date")
 
     feedback.create_index("order_id", unique=True)
+
+    notifications.create_index("created_at")
