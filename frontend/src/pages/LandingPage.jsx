@@ -22,9 +22,6 @@ const STAFF_FEATURES = [
   { icon: Trash2, text: "Log food wastage and keep an eye on no-shows" },
 ];
 
-const TECH_STACK = [
-  "React", "Vite", "React Router", "Axios", "FastAPI", "Python", "MongoDB", "JWT",
-];
 
 export default function LandingPage() {
   return (
@@ -36,7 +33,7 @@ export default function LandingPage() {
         <div className="landing-nav-links">
           <a href="#about">About</a>
           <a href="#features">Features</a>
-          <a href="#stack">Tech Stack</a>
+        
           <Link to="/login" className="btn btn-secondary btn-sm">Log In</Link>
           <Link to="/register" className="btn btn-primary btn-sm">Sign Up</Link>
         </div>
@@ -122,14 +119,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="stack" className="landing-section landing-stack">
-        <h2>Built with</h2>
-        <div className="landing-badges">
-          {TECH_STACK.map((tech) => (
-            <span key={tech} className="landing-badge">{tech}</span>
-          ))}
-        </div>
-      </section>
+    
 
       <footer className="landing-footer">
         <p>
