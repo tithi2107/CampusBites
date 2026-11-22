@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import { getOrder } from "../../api/orders";
 import LoadingSpinner from "../../components/LoadingSpinner";
+import { formatCAD } from "../../utils/formatters";
 
 export default function OrderConfirmationPage() {
   const { orderId } = useParams();
@@ -28,7 +29,7 @@ export default function OrderConfirmationPage() {
       <p>
         Pickup: <strong>{order.pickup_date}, {order.pickup_start_time} - {order.pickup_end_time}</strong>
       </p>
-      <p>Total: <strong>₹{order.total_amount}</strong> (pay at the counter)</p>
+      <p>Total: <strong>{formatCAD(order.total_amount)}</strong> (pay at the counter)</p>
       <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 20 }}>
         <Link to={`/student/orders/${order.id}`} className="btn btn-secondary">View Order</Link>
         <Link to="/student/menu" className="btn btn-primary">Order More</Link>

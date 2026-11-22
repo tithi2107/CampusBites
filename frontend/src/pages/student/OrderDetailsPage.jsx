@@ -6,6 +6,7 @@ import { getErrorMessage } from "../../api/client";
 import StatusBadge from "../../components/StatusBadge";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import ConfirmDialog from "../../components/ConfirmDialog";
+import { formatCAD } from "../../utils/formatters";
 
 const STEPS = ["Order Confirmed", "Preparing", "Ready for Pickup", "Picked Up"];
 
@@ -70,12 +71,12 @@ export default function OrderDetailsPage() {
         <tbody>
           {order.items.map((item, idx) => (
             <tr key={idx}>
-              <td>{item.name}</td><td>{item.quantity}</td><td>₹{item.price}</td><td>₹{item.subtotal}</td>
+              <td>{item.name}</td><td>{item.quantity}</td><td>{formatCAD(item.price)}</td><td>{formatCAD(item.subtotal)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <div style={{ textAlign: "right", fontWeight: 700, marginTop: 8 }}>Total: ₹{order.total_amount}</div>
+      <div style={{ textAlign: "right", fontWeight: 700, marginTop: 8 }}>Total: {formatCAD(order.total_amount)}</div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
         <button className="btn btn-secondary" onClick={load}><RefreshCw size={14} /> Refresh</button>

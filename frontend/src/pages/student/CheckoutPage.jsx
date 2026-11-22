@@ -6,6 +6,7 @@ import { getErrorMessage } from "../../api/client";
 import { useCart } from "../../context/CartContext";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import FormInput from "../../components/FormInput";
+import { formatCAD } from "../../utils/formatters";
 
 export default function CheckoutPage() {
   const { items, total, clearCart } = useCart();
@@ -61,13 +62,13 @@ export default function CheckoutPage() {
         {items.map((item) => (
           <div key={item.id} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0" }}>
             <span>{item.name} x{item.quantity}</span>
-            <span>₹{item.price * item.quantity}</span>
+            <span>{formatCAD(item.price * item.quantity)}</span>
           </div>
         ))}
         <hr style={{ border: "none", borderTop: "1px solid var(--color-border)" }} />
         <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}>
           <span>Total</span>
-          <span>₹{total}</span>
+          <span>{formatCAD(total)}</span>
         </div>
         <p style={{ fontSize: 13, color: "var(--color-text-muted)", marginTop: 14 }}>
           Payment will be made in person at the canteen when you pick up your order.

@@ -40,7 +40,7 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit}>
           <FormInput label="Full Name" value={form.name} onChange={update('name')} required minLength={2} />
           <FormInput label="Email" type="email" value={form.email} onChange={update('email')} required />
-          <FormInput label="Roll Number" value={form.roll_number} onChange={update('roll_number')} required />
+          <FormInput label="Student ID" placeholder="e.g. STD101" value={form.roll_number} onChange={update('roll_number')} required />
           <FormInput label="Password" type="password" value={form.password} onChange={update('password')} required minLength={6} />
           <button className="btn btn-primary" type="submit" disabled={isSubmitting} style={{ width: '100%' }}>
             {isSubmitting ? 'Creating account...' : 'Register'}

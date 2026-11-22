@@ -22,7 +22,6 @@ const STAFF_FEATURES = [
   { icon: Trash2, text: "Log food wastage and keep an eye on no-shows" },
 ];
 
-
 export default function LandingPage() {
   return (
     <div className="landing">
@@ -33,20 +32,19 @@ export default function LandingPage() {
         <div className="landing-nav-links">
           <a href="#about">About</a>
           <a href="#features">Features</a>
-        
           <Link to="/login" className="btn btn-secondary btn-sm">Log In</Link>
           <Link to="/register" className="btn btn-primary btn-sm">Sign Up</Link>
         </div>
       </nav>
 
       <header className="landing-hero">
-        <p className="landing-tag">// a college mini-project 📚</p>
+        <p className="landing-tag">Smart Food Ordering &amp; Waste Reduction 🌿</p>
         <h1>
           No more canteen queues.<br />Just grab your food and go!
         </h1>
         <p className="landing-hero-sub">
-          Pre-order your lunch, pick a pickup slot, and skip the line with a digital
-          token &mdash; built to cut down food wastage at the campus canteen too.
+          Pre-order your meal, select a pickup slot, and skip the line with a digital
+          token &mdash; designed to save time and eliminate food wastage at the canteen.
         </p>
         <div className="landing-hero-actions">
           <Link to="/register" className="btn btn-primary">Get Started</Link>
@@ -56,22 +54,21 @@ export default function LandingPage() {
       </header>
 
       <section id="about" className="landing-section landing-about">
-        <h2>About this project</h2>
+        <h2>About Canteen Food Saver</h2>
         <div className="landing-about-grid">
           <div className="card landing-note">
             <p>
-              Hey! 👋 This is <strong>Campus Food Ordering &amp; Canteen Operations
-              System</strong>, a project built to solve a very real problem on
-              campus &mdash; the lunch break queue is way too long. Students can
-              pre-order food and pick it up with a token, and the canteen staff get a
-              dashboard to manage everything from the kitchen side.
+              Welcome to <strong>Canteen Food Saver</strong>, an intuitive food ordering
+              and canteen operations platform built to solve busy mealtime rushes
+              and help canteens run smoothly without food waste.
             </p>
             <p>
-              Kept it simple on purpose: no online payments (pay at the counter), no
-              fancy real-time sockets &mdash; just the core flow working end to end.
+              Customers can view the day&apos;s menu, reserve items in advance, and collect
+              their order at their scheduled pickup window using a fast token system.
+              Canteen staff manage prep queues, monitor inventory, and track orders in real time.
             </p>
             <p className="landing-signature">
-              Built for a college course project 🎓
+              Designed for quick counter pickup and efficient kitchen management 🍽️
             </p>
           </div>
           <div className="card landing-stat-card">
@@ -80,8 +77,8 @@ export default function LandingPage() {
               <span>user roles<br />(student &amp; staff)</span>
             </div>
             <div className="landing-stat">
-              <span className="landing-stat-num">11+</span>
-              <span>staff dashboard<br />screens</span>
+              <span className="landing-stat-num">100%</span>
+              <span>digital order<br />tracking</span>
             </div>
             <div className="landing-stat">
               <span className="landing-stat-num">0</span>
@@ -119,12 +116,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-    
-
       <footer className="landing-footer">
         <p>
-          Made with <Heart size={14} className="landing-heart" /> for a college project
-          &middot; 2026
+          Made with <Heart size={14} className="landing-heart" /> for Canteen Food Saver &middot; 2026
         </p>
       </footer>
     </div>

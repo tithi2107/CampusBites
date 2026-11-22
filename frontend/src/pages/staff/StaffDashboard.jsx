@@ -19,6 +19,7 @@ import { useAuth } from "../../context/AuthContext";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import StatusBadge from "../../components/StatusBadge";
 import EmptyState from "../../components/EmptyState";
+import { formatCAD } from "../../utils/formatters";
 
 export default function StaffDashboard() {
   const { user } = useAuth();
@@ -160,7 +161,7 @@ export default function StaffDashboard() {
             <TrendingUp size={14} style={{ verticalAlign: "middle", marginRight: 4 }} />
             Completed / Sales
           </span>
-          <span className="stat-value">₹{totalRevenue}</span>
+          <span className="stat-value">{formatCAD(totalRevenue)}</span>
           <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
             {completedOrders.length} orders collected
           </span>
@@ -300,7 +301,7 @@ export default function StaffDashboard() {
                         {item.category}
                       </span>
                     </td>
-                    <td>₹{item.price}</td>
+                    <td>{formatCAD(item.price)}</td>
                     <td>
                       <span
                         style={{

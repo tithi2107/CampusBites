@@ -3,6 +3,7 @@ import { getDailySales, getOrderSalesRecords } from "../../api/reports";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import EmptyState from "../../components/EmptyState";
 import { BarChart3 } from "lucide-react";
+import { formatCAD } from "../../utils/formatters";
 
 export default function SalesRecordsPage() {
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
@@ -30,7 +31,7 @@ export default function SalesRecordsPage() {
           </p>
           <div className="grid grid-cols-2" style={{ marginBottom: 20 }}>
             <div className="card stat-card"><span className="stat-label">Completed Orders</span><span className="stat-value">{summary.total_completed_orders}</span></div>
-            <div className="card stat-card"><span className="stat-label">Total Sales</span><span className="stat-value">₹{summary.total_sales_amount}</span></div>
+            <div className="card stat-card"><span className="stat-label">Total Sales</span><span className="stat-value">{formatCAD(summary.total_sales_amount)}</span></div>
           </div>
 
           <div className="card" style={{ marginBottom: 20 }}>
@@ -39,7 +40,7 @@ export default function SalesRecordsPage() {
               <table className="table">
                 <thead><tr><th>Item</th><th>Quantity Sold</th><th>Amount</th></tr></thead>
                 <tbody>
-                  {summary.items_sold.map((i) => <tr key={i.name}><td>{i.name}</td><td>{i.quantity_sold}</td><td>₹{i.amount}</td></tr>)}
+                  {summary.items_sold.map((i) => <tr key={i.name}><td>{i.name}</td><td>{i.quantity_sold}</td><td>{formatCAD(i.amount)}</td></tr>)}
                 </tbody>
               </table>
             )}
@@ -51,7 +52,7 @@ export default function SalesRecordsPage() {
               <table className="table">
                 <thead><tr><th>Token</th><th>Student</th><th>Pickup Time</th><th>Total</th></tr></thead>
                 <tbody>
-                  {records.map((r) => <tr key={r.id}><td>{r.token}</td><td>{r.student_name}</td><td>{r.pickup_start_time} - {r.pickup_end_time}</td><td>₹{r.total_amount}</td></tr>)}
+                  {records.map((r) => <tr key={r.id}><td>{r.token}</td><td>{r.student_name}</td><td>{r.pickup_start_time} - {r.pickup_end_time}</td><td>{formatCAD(r.total_amount)}</td></tr>)}
                 </tbody>
               </table>
             )}

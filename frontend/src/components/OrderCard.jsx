@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import StatusBadge from "./StatusBadge";
+import { formatCAD } from "../utils/formatters";
 
 export default function OrderCard({ order }) {
   return (
@@ -16,7 +17,7 @@ export default function OrderCard({ order }) {
       <div style={{ marginTop: 10, fontSize: 13, color: "var(--color-text-muted)" }}>
         {order.items.map((i) => `${i.name} x${i.quantity}`).join(", ")}
       </div>
-      <div style={{ marginTop: 8, fontWeight: 700 }}>₹{order.total_amount}</div>
+      <div style={{ marginTop: 8, fontWeight: 700 }}>{formatCAD(order.total_amount)}</div>
     </Link>
   );
 }

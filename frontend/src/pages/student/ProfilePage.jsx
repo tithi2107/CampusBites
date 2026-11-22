@@ -9,7 +9,7 @@ export default function ProfilePage() {
       <h3 style={{ marginTop: 0 }}>My Profile</h3>
       <div className="form-group"><label>Name</label><div>{user.name}</div></div>
       <div className="form-group"><label>Email</label><div>{user.email}</div></div>
-      <div className="form-group"><label>Roll Number</label><div>{user.roll_number}</div></div>
+      <div className="form-group"><label>Student ID</label><div>{user.roll_number}</div></div>
 
       <hr style={{ border: "none", borderTop: "1px solid var(--color-border)", margin: "16px 0" }} />
 

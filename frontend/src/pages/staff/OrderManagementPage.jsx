@@ -5,6 +5,7 @@ import StatusBadge from "../../components/StatusBadge";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import EmptyState from "../../components/EmptyState";
 import { ClipboardList, RefreshCw } from "lucide-react";
+import { formatCAD } from "../../utils/formatters";
 
 const NEXT_STATUS = {
   "Order Confirmed": "Preparing",
@@ -66,7 +67,7 @@ export default function OrderManagementPage() {
                   <td>{o.student_name}</td>
                   <td>{o.pickup_start_time} - {o.pickup_end_time}</td>
                   <td>{o.items.map((i) => `${i.name} x${i.quantity}`).join(", ")}</td>
-                  <td>₹{o.total_amount}</td>
+                  <td>{formatCAD(o.total_amount)}</td>
                   <td><StatusBadge status={o.status} /></td>
                   <td style={{ display: "flex", gap: 6 }}>
                     {NEXT_STATUS[o.status] && (

@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import { formatCAD } from "../utils/formatters";
 
 export default function FoodCard({ item, onAdd }) {
   const soldOut = !item.is_available || item.available_quantity <= 0;
@@ -11,7 +12,7 @@ export default function FoodCard({ item, onAdd }) {
       <div className="food-name">{item.name}</div>
       <div className="food-description">{item.description}</div>
       <div className="food-footer">
-        <span className="food-price">₹{item.price}</span>
+        <span className="food-price">{formatCAD(item.price)}</span>
         {soldOut ? (
           <span className="sold-out-label">Sold Out</span>
         ) : (

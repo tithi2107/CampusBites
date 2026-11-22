@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Minus, Plus, Trash2, ShoppingCart } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import EmptyState from "../../components/EmptyState";
+import { formatCAD } from "../../utils/formatters";
 
 export default function CartPage() {
   const { items, changeQuantity, removeItem, total } = useCart();
@@ -34,7 +35,7 @@ export default function CartPage() {
             {items.map((item) => (
               <tr key={item.id}>
                 <td>{item.name}</td>
-                <td>₹{item.price}</td>
+                <td>{formatCAD(item.price)}</td>
                 <td>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <button className="btn btn-secondary btn-sm" onClick={() => changeQuantity(item.id, -1)}>
@@ -50,7 +51,7 @@ export default function CartPage() {
                     </button>
                   </div>
                 </td>
-                <td>₹{item.price * item.quantity}</td>
+                <td>{formatCAD(item.price * item.quantity)}</td>
                 <td>
                   <button className="btn btn-secondary btn-sm" onClick={() => removeItem(item.id)}>
                     <Trash2 size={14} />
@@ -63,7 +64,7 @@ export default function CartPage() {
       </div>
 
       <div className="card" style={{ marginTop: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div style={{ fontSize: 18, fontWeight: 700 }}>Total: ₹{total}</div>
+        <div style={{ fontSize: 18, fontWeight: 700 }}>Total: {formatCAD(total)}</div>
         <button className="btn btn-primary" onClick={() => navigate("/student/checkout")}>
           Proceed to Checkout
         </button>

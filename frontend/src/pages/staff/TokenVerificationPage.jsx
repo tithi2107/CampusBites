@@ -3,6 +3,7 @@ import { QrCode } from "lucide-react";
 import { verifyToken, updateOrderStatus } from "../../api/orders";
 import { getErrorMessage } from "../../api/client";
 import StatusBadge from "../../components/StatusBadge";
+import { formatCAD } from "../../utils/formatters";
 
 export default function TokenVerificationPage() {
   const [tokenInput, setTokenInput] = useState("");
@@ -63,7 +64,7 @@ export default function TokenVerificationPage() {
           <ul>
             {order.items.map((i, idx) => <li key={idx}>{i.name} x{i.quantity}</li>)}
           </ul>
-          <p>Total: ₹{order.total_amount}</p>
+          <p>Total: {formatCAD(order.total_amount)}</p>
 
           {order.status === "Picked Up" ? (
             <div className="alert alert-success">This order has already been collected.</div>
