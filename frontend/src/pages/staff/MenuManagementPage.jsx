@@ -82,7 +82,7 @@ export default function MenuManagementPage() {
               <tr key={item.id}>
                 <td>{item.name}</td>
                 <td>{item.category}</td>
-                <td>₹{item.price}</td>
+                <td>${item.price}</td>
                 <td>{item.available_quantity}</td>
                 <td>{item.is_available ? "Available" : "Unavailable"}</td>
                 <td>{item.available_date}</td>
@@ -104,7 +104,7 @@ export default function MenuManagementPage() {
             <form onSubmit={handleSubmit}>
               <FormInput label="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
               <FormInput as="textarea" label="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={2} />
-              <FormInput label="Price (₹)" type="number" min="1" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required />
+              <FormInput label="Price ($)" type="number" min="1" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required />
               <FormInput as="select" label="Category" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
                 {["Snacks", "Meals", "Drinks", "Breakfast"].map((c) => <option key={c} value={c}>{c}</option>)}
               </FormInput>
