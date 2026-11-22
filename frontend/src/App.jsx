@@ -76,6 +76,8 @@ export default function App() {
             <Route path="/student/profile" element={<StudentLayout title="Profile"><ProfilePage /></StudentLayout>} />
 
             <Route path="/staff" element={<StaffLayout title="Dashboard"><StaffDashboard /></StaffLayout>} />
+            <Route path="/staff/dashboard" element={<Navigate to="/staff" replace />} />
+            <Route path="/staff/login" element={<Navigate to="/login" replace />} />
             <Route path="/staff/menu" element={<StaffLayout title="Menu Management"><MenuManagementPage /></StaffLayout>} />
             <Route path="/staff/orders" element={<StaffLayout title="Order Management"><OrderManagementPage /></StaffLayout>} />
             <Route path="/staff/kitchen" element={<StaffLayout title="Kitchen Queue"><KitchenQueuePage /></StaffLayout>} />
@@ -87,6 +89,7 @@ export default function App() {
             <Route path="/staff/feedback" element={<StaffLayout title="Student Feedback"><StudentFeedbackPage /></StaffLayout>} />
             <Route path="/staff/no-shows" element={<StaffLayout title="No-Show Management"><NoShowManagementPage /></StaffLayout>} />
 
+            {/* Catch-all fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>

@@ -15,7 +15,9 @@ export default function Topbar({ title }) {
     <div className="topbar">
       <h1>{title}</h1>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <span style={{ fontSize: 14, color: "var(--color-text-muted)" }}>{user?.name}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={{ fontSize: 14, color: "var(--color-text-muted)" }}>{user?.name}</span>
+        </div>
         <button className="btn btn-secondary btn-sm" onClick={handleLogout}>
           <LogOut size={14} /> Logout
         </button>
