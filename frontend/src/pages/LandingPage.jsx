@@ -27,7 +27,7 @@ export default function LandingPage() {
     <div className="landing">
       <nav className="landing-nav">
         <div className="landing-nav-brand">
-          <span className="landing-emoji">🍽️</span> Canteen Food Saver
+          <span className="landing-emoji">🍽️</span> Campus Bites
         </div>
         <div className="landing-nav-links">
           <a href="#about">About</a>
@@ -54,11 +54,11 @@ export default function LandingPage() {
       </header>
 
       <section id="about" className="landing-section landing-about">
-        <h2>About Canteen Food Saver</h2>
+        <h2>About Campus Bites</h2>
         <div className="landing-about-grid">
           <div className="card landing-note">
             <p>
-              Welcome to <strong>Canteen Food Saver</strong>, an intuitive food ordering
+              Welcome to <strong>Campus Bites</strong>, an intuitive food ordering
               and canteen operations platform built to solve busy mealtime rushes
               and help canteens run smoothly without food waste.
             </p>
@@ -118,7 +118,7 @@ export default function LandingPage() {
 
       <footer className="landing-footer">
         <p>
-          Made with <Heart size={14} className="landing-heart" /> for Canteen Food Saver &middot; 2026
+          Made with <Heart size={14} className="landing-heart" /> for Campus Bites &middot; 2026
         </p>
       </footer>
     </div>
