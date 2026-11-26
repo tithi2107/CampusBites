@@ -40,6 +40,16 @@ export default function OrderManagementPage() {
     }
   }
 
+  async function markNotPickedUp(order) {
+    setError("");
+    try {
+      await updateOrderStatus(order.id, "Not Picked Up");
+      load();
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
+
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
@@ -73,6 +83,11 @@ export default function OrderManagementPage() {
                     {NEXT_STATUS[o.status] && (
                       <button className="btn btn-primary btn-sm" onClick={() => advanceStatus(o)}>
                         Mark {NEXT_STATUS[o.status]}
+                      </button>
+                    )}
+                    {o.status === "Ready for Pickup" && (
+                      <button className="btn btn-danger btn-sm" onClick={() => markNotPickedUp(o)}>
+                        Mark Not Picked Up
                       </button>
                     )}
                   </td>
