@@ -19,7 +19,7 @@ import { useAuth } from "../../context/AuthContext";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import StatusBadge from "../../components/StatusBadge";
 import EmptyState from "../../components/EmptyState";
-import { formatCAD } from "../../utils/formatters";
+import { formatCAD, getCanadaDateString } from "../../utils/formatters";
 
 export default function StaffDashboard() {
   const { user } = useAuth();
@@ -32,7 +32,7 @@ export default function StaffDashboard() {
   function loadData() {
     setIsLoading(true);
     setError("");
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getCanadaDateString();
     Promise.all([
       getAllOrders().catch((err) => {
         console.error("Failed to load orders:", err);

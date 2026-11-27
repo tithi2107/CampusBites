@@ -3,10 +3,10 @@ import { getDailySales, getOrderSalesRecords } from "../../api/reports";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import EmptyState from "../../components/EmptyState";
 import { BarChart3 } from "lucide-react";
-import { formatCAD } from "../../utils/formatters";
+import { formatCAD, getCanadaDateString } from "../../utils/formatters";
 
 export default function SalesRecordsPage() {
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(getCanadaDateString());
   const [summary, setSummary] = useState(null);
   const [records, setRecords] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { getAllPickupSlots, createPickupSlot, updatePickupSlot, deletePickupSlot } from "../../api/pickupSlots";
 import { getErrorMessage } from "../../api/client";
+import { getCanadaDateString } from "../../utils/formatters";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import FormInput from "../../components/FormInput";
 
-const EMPTY_FORM = { date: new Date().toISOString().slice(0, 10), start_time: "", end_time: "", max_capacity: "10" };
+const EMPTY_FORM = { date: getCanadaDateString(), start_time: "", end_time: "", max_capacity: "10" };
 
 export default function PickupSlotManagementPage() {
   const [slots, setSlots] = useState([]);
@@ -13,7 +14,7 @@ export default function PickupSlotManagementPage() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState("");
-  const [filterDate, setFilterDate] = useState(new Date().toISOString().slice(0, 10));
+  const [filterDate, setFilterDate] = useState(getCanadaDateString());
 
   function load() {
     getAllPickupSlots(filterDate).then((data) => {

@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { getMenu, createMenuItem, updateMenuItem, deleteMenuItem } from "../../api/menu";
 import { getErrorMessage } from "../../api/client";
+import { getCanadaDateString } from "../../utils/formatters";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import FormInput from "../../components/FormInput";
 import ConfirmDialog from "../../components/ConfirmDialog";
 
 const EMPTY_FORM = {
   name: "", description: "", price: "", category: "Snacks", available_quantity: "",
-  is_available: true, available_date: new Date().toISOString().slice(0, 10), image_url: "",
+  is_available: true, available_date: getCanadaDateString(), image_url: "",
 };
 
 export default function MenuManagementPage() {
@@ -21,7 +22,7 @@ export default function MenuManagementPage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   function load() {
-    getMenu(new Date().toISOString().slice(0, 10)).then((data) => {
+    getMenu(getCanadaDateString()).then((data) => {
       setItems(data);
       setIsLoading(false);
     });

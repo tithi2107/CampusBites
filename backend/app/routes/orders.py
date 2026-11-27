@@ -1,5 +1,8 @@
 """Order placement, tracking, and status updates."""
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+CANADA_TIMEZONE = ZoneInfo("America/Regina")
 
 from bson import ObjectId
 from bson.errors import InvalidId
@@ -116,9 +119,11 @@ def update_status(order_id: str, payload: OrderStatusUpdate, staff: dict = Depen
 
 def _assert_grace_period_passed(order: dict) -> None:
     """Staff may only mark 'Not Picked Up' once the pickup window's grace period has elapsed."""
-    pickup_end = datetime.strptime(f"{order['pickup_date']} {order['pickup_end_time']}", "%Y-%m-%d %H:%M")
+    pickup_end = datetime.strptime(
+        f"{order['pickup_date']} {order['pickup_end_time']}", "%Y-%m-%d %H:%M"
+    ).replace(tzinfo=CANADA_TIMEZONE)
     grace_deadline = pickup_end.timestamp() + settings.pickup_grace_period_minutes * 60
-    if datetime.now().timestamp() < grace_deadline:
+    if datetime.now(CANADA_TIMEZONE).timestamp() < grace_deadline:
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST,
             f"Cannot mark as not picked up until {settings.pickup_grace_period_minutes} minutes after the pickup window ends",

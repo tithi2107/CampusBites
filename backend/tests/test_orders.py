@@ -1,8 +1,11 @@
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from app.database import pickup_slots
 
 from tests.conftest import auth_headers
+
+CANADA_TIMEZONE = ZoneInfo("America/Regina")
 
 
 def _place_order(api_client, headers, menu_item, pickup_slot, quantity=1):
@@ -127,7 +130,7 @@ def test_mark_not_picked_up_rejected_before_grace_period_ends(api_client, studen
     staff_headers = auth_headers(api_client, staff_user["email"])
 
     # Pickup window ended 1 minute ago; the 15-minute grace period has not passed yet.
-    end = datetime.now() - timedelta(minutes=1)
+    end = datetime.now(CANADA_TIMEZONE) - timedelta(minutes=1)
     slot_doc = {
         "date": end.strftime("%Y-%m-%d"), "start_time": (end - timedelta(minutes=15)).strftime("%H:%M"),
         "end_time": end.strftime("%H:%M"), "max_capacity": 2, "reserved_count": 0, "is_active": True,
@@ -144,7 +147,7 @@ def test_mark_not_picked_up_allowed_after_grace_period_ends(api_client, student_
     staff_headers = auth_headers(api_client, staff_user["email"])
 
     # Pickup window ended 20 minutes ago; the 15-minute grace period has passed.
-    end = datetime.now() - timedelta(minutes=20)
+    end = datetime.now(CANADA_TIMEZONE) - timedelta(minutes=20)
     slot_doc = {
         "date": end.strftime("%Y-%m-%d"), "start_time": (end - timedelta(minutes=15)).strftime("%H:%M"),
         "end_time": end.strftime("%H:%M"), "max_capacity": 2, "reserved_count": 0, "is_active": True,

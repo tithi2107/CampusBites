@@ -5,9 +5,10 @@ import { getErrorMessage } from "../../api/client";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import EmptyState from "../../components/EmptyState";
 import FormInput from "../../components/FormInput";
+import { getCanadaDateString } from "../../utils/formatters";
 
 const REASONS = ["Unclaimed order", "Over-preparation", "Expired food", "Damaged food", "Other"];
-const EMPTY_FORM = { food_name: "", wasted_quantity: "", date: new Date().toISOString().slice(0, 10), reason: REASONS[1], notes: "" };
+const EMPTY_FORM = { food_name: "", wasted_quantity: "", date: getCanadaDateString(), reason: REASONS[1], notes: "" };
 
 export default function FoodWastagePage() {
   const [records, setRecords] = useState([]);
